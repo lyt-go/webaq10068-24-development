@@ -9,6 +9,8 @@ export const FIELDS = ["域名", "通配范围", "协议限制", "稿件标识",
 export const REQUIRED_FIELDS = ["域名", "通配范围", "协议限制"]
 export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
 export const ACTION_RULES: Record<string, string> = {"登记白名单": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
+export const CONFLICT_FIELD = "稿件标识"
+export const REQUEST_MARK_FIELD = "稿件标识"
 
 const VALID_PROTOCOLS = ['https', 'http', 'wss', 'ws', 'ftp', '*', 'none']
 
@@ -28,7 +30,15 @@ export function validate(values: Record<string, string>): string[] {
     warnings.push('稿件标识格式应为DOMN-XXXX')
   }
   const rows = listRows(MODULE)
-  if (domain && rows.some(row => String(row['域名'] || '').trim() === domain)) {
+  const occupied = rows.some((row) => {
+    const current = String(row['域名'] || '').trim()
+    if (current !== domain) return false
+    // 已撤回的记录和尚未接办的旧页面请求不占有效名额；接办过的有效记录才阻再次登记。
+    if (row.status === '已撤回') return false
+    if (row.record === 'request' && row.status === '待确认') return false
+    return true
+  })
+  if (domain && occupied) {
     warnings.push(`域名"${domain}"已在白名单中`)
   }
   return missing.length ? missing : warnings

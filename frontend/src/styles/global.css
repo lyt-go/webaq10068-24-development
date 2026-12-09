@@ -253,3 +253,25 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 核对旧提交 */
+.notice-banner { background: #ecfdf3; border: 1px solid #abefc6; color: #067647; border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+.state-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 11px; }
+.state-badge.adopted, tr[data-record="adopted"] .state-badge { background: #dcfae6; color: #067647; }
+.inspect-modal { width: min(760px, 100%); }
+.inspect-query { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 12px 0; }
+.inspect-result { display: flex; flex-direction: column; gap: 12px; }
+.inspect-summary, .inspect-history, .inspect-proposal { border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.inspect-summary h4, .inspect-history h4, .inspect-proposal h4 { margin: 0 0 8px; font-size: 14px; }
+.inspect-fields { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 12px; }
+.inspect-fields dt { color: var(--muted); }
+.inspect-fields dd { margin: 0; }
+.history-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.history-list li { border-left: 3px solid var(--border); padding: 4px 8px; font-size: 12px; }
+.history-list li[data-kind="withdrawal"] { border-left-color: #ef4444; }
+.history-list li[data-kind="stale-request"] { border-left-color: #f59e0b; }
+.history-list li[data-kind="adoption"] { border-left-color: #22c55e; }
+.history-meta { color: var(--muted); margin-left: 6px; }
+.history-hash { display: block; color: #94a3b8; font-family: monospace; margin-top: 2px; }
+.muted { color: var(--muted); font-size: 12px; }
+.ok-text { color: #067647; font-size: 13px; }

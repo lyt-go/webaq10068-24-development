@@ -49,5 +49,8 @@ function refresh() {
   moduleRows.value = payload.modules
 }
 
-onMounted(refresh)
+onMounted(() => {
+  refresh()
+  window.addEventListener('script-guard-desk:seeded', refresh)
+})
 </script>
